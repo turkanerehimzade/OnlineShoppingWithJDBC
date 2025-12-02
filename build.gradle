@@ -1,0 +1,36 @@
+plugins {
+    id 'application'
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // Spark Java REST API
+    implementation 'com.sparkjava:spark-core:2.9.4'
+
+    // Oracle JDBC
+    implementation 'com.oracle.database.jdbc:ojdbc11:23.2.0.0'
+
+    // JSON
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Lombok (versiya ilə!)
+    compileOnly 'org.projectlombok:lombok:1.18.34'
+    annotationProcessor 'org.projectlombok:lombok:1.18.34'
+
+    // Swagger
+    implementation 'io.swagger.core.v3:swagger-core:2.2.22'
+    implementation 'io.swagger.core.v3:swagger-models:2.2.22'
+    implementation 'io.swagger.core.v3:swagger-integration:2.2.22'
+    implementation 'io.swagger.core.v3:swagger-jaxrs2:2.2.22'
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
+
+}
+
+application {
+    mainClass = 'az.project.onlineshoppingprojectwithjdbc.Main'
+}

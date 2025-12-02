@@ -1,0 +1,250 @@
+openapi: 3.0.1
+info:
+  title: Online Shopping API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+
+  # ================= PRODUCTS ======================
+  /products:
+    get:
+      tags: [Products]
+      summary: Get all products
+      responses:
+        '200':
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ProductResponse' }
+
+    post:
+      tags: [Products]
+      summary: Create product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductRequest' }
+      responses:
+        '201': { description: Created }
+
+  /products/{id}:
+    get:
+      tags: [Products]
+      summary: Get product by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Product found
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductResponse' }
+        '404': { description: Not found }
+
+    put:
+      tags: [Products]
+      summary: Update product by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductRequest' }
+      responses:
+        '200': { description: Updated }
+
+    delete:
+      tags: [ Products ]
+      summary: Delete product by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Deleted }
+
+
+
+
+  # ================= CATEGORIES ======================
+  /categories:
+    get:
+      tags: [Categories]
+      summary: Get all categories
+      responses:
+        '200':
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/CategoryResponse' }
+
+    post:
+      tags: [Categories]
+      summary: Create category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CategoryRequest' }
+      responses:
+        '201': { description: Created }
+
+  /categories/{id}:
+    get:
+      tags: [Categories]
+      summary: Get category by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CategoryResponse' }
+        '404': { description: Not found }
+
+    put:
+      tags: [Categories]
+      summary: Update category by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CategoryRequest' }
+      responses:
+        '200': { description: Updated }
+
+    delete:
+      tags: [ Categories ]
+      summary: Delete category by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Deleted }
+
+
+
+  # ================= ORDERS ======================
+  /orders:
+    post:
+      tags: [Orders]
+      summary: Place order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateOrderRequest' }
+      responses:
+        '201':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CreateOrderResponse' }
+
+  /orders/{id}:
+    get:
+      tags: [Orders]
+      summary: Get order by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderDetails' }
+        '404': { description: Not found }
+
+
+components:
+  schemas:
+
+    ProductRequest:
+      type: object
+      properties:
+        categoryId: { type: integer }
+        name: { type: string }
+        unitPrice: { type: number }
+        description: { type: string }
+        quantity: { type: integer }
+      required: [categoryId, name, unitPrice]
+
+    ProductResponse:
+      type: object
+      properties:
+        id: { type: integer }
+        categoryId: { type: integer }
+        name: { type: string }
+        unitPrice: { type: number }
+        description: { type: string }
+        quantity: { type: integer }
+
+    CategoryRequest:
+      type: object
+      properties:
+        name: { type: string }
+        description: { type: string }
+      required: [name]
+
+    CategoryResponse:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        description: { type: string }
+
+    CreateOrderRequest:
+      type: object
+      properties:
+        userId: { type: integer }
+        addressId: { type: integer }
+        paymentMethod: { type: string }
+      required: [userId, addressId, paymentMethod]
+
+    CreateOrderResponse:
+      type: object
+      properties:
+        orderId: { type: integer }
+        message: { type: string }
+
+    OrderDetails:
+      type: object
+      properties:
+        id: { type: integer }
+        totalAmount: { type: number }
+        status: { type: string }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              productId: { type: integer }
+              quantity: { type: integer }
+              unitPrice: { type: number }
